@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form class="d-flex mb-3" method="get">
+      <input class="form-control me-2" type="search" placeholder="Поиск..." name="q" value="{{ q }}">
+      <button class="btn btn-outline-secondary" type="submit">Искать</button>
+    </form>
+    <form class="d-flex mb-3" method="post" action="{{ url_for('add') }}">
+      <input class="form-control me-2" name="title" placeholder="Новая задача">
+      <button class="btn btn-primary" type="submit">Добавить</button>
+    </form>
+    <ul class="list-group">
+      {% for id, title, done in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <form class="flex-grow-1 me-3" method="post" action="{{ url_for('edit', item_id=id) }}">
+            <input class="form-control {% if done %}text-decoration-line-through{% endif %}" name="title" value="{{ title }}">
+          </form>
+          <div class="btn-group">
+            <a class="btn btn-sm btn-outline-success" href="{{ url_for('toggle', item_id=id) }}">{% if done %}↩{% else %}✓{% endif %}</a>
+            <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete', item_id=id) }}">🗑</a>
+          </div>
+        </li>
+      {% else %}
+        <li class="list-group-item">Пока нет задач — добавьте первую!</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
